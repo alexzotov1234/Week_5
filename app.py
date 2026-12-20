@@ -1,0 +1,16 @@
+import streamlit as st
+import pandas as pd
+st.title('Hypertension Risk Analytical Dashboard')
+st.write('Interactive dashboard for hypertension risk factors')
+df = pd.read_csv('hypertension_clean.csv')
+st.subheader('Patient Dataset')
+st.datafram(df)
+st.subheader ('Dataset Overview')
+st.metric('Total Patients',len(df))
+st.metric('Total Variables', len(df.columns))
+st.subheader('Summary Statistics')
+st.dataframe(df.describe())
+st.subheader('Explore Patient Data')
+numeric_columns = df.select_dtypes(include='number').columns.tolist()
+selected_column = st.selectbox('Choose Variable', numeric_columns)
+st.bar_chart(df[selected_column].value_counts(),sort_index())
