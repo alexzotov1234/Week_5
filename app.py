@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 st.title('Hypertension Risk Analytical Dashboard')
 st.write('Interactive dashboard for hypertension risk factors')
-df = pd.read_csv('hypertension_clean.csv')
+df = pd.read_csv('hypertension_clean2.csv')
 st.subheader('Patient Dataset')
 st.datafram(df)
 st.subheader ('Dataset Overview')
